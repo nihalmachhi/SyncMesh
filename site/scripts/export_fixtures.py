@@ -44,25 +44,44 @@ def build_fixture() -> dict[str, Any]:
     """Run fixed concurrent writes through the Python domain transition."""
     operations = [
         fixture_operation(
-            "node-a", 1, OpType.CREATE,
+            "node-a",
+            1,
+            OpType.CREATE,
             {"fields": {"name": "Rice", "category": "Grains", "price": 4.5}, "quantity": 10},
-            {}, 1_800_000_000_000,
+            {},
+            1_800_000_000_000,
         ),
         fixture_operation(
-            "node-b", 1, OpType.SET_FIELD, {"fields": {"name": "Brown rice"}},
-            {"node-a": 1}, 1_800_000_000_100,
+            "node-b",
+            1,
+            OpType.SET_FIELD,
+            {"fields": {"name": "Brown rice"}},
+            {"node-a": 1},
+            1_800_000_000_100,
         ),
         fixture_operation(
-            "node-c", 1, OpType.SET_FIELD, {"fields": {"name": "Whole grain rice"}},
-            {"node-a": 1}, 1_800_000_000_200,
+            "node-c",
+            1,
+            OpType.SET_FIELD,
+            {"fields": {"name": "Whole grain rice"}},
+            {"node-a": 1},
+            1_800_000_000_200,
         ),
         fixture_operation(
-            "node-b", 2, OpType.ADJUST_QUANTITY, {"delta": 5},
-            {"node-a": 1, "node-b": 1}, 1_800_000_000_300,
+            "node-b",
+            2,
+            OpType.ADJUST_QUANTITY,
+            {"delta": 5},
+            {"node-a": 1, "node-b": 1},
+            1_800_000_000_300,
         ),
         fixture_operation(
-            "node-c", 2, OpType.ADJUST_QUANTITY, {"delta": -2},
-            {"node-a": 1, "node-c": 1}, 1_800_000_000_250,
+            "node-c",
+            2,
+            OpType.ADJUST_QUANTITY,
+            {"delta": -2},
+            {"node-a": 1, "node-c": 1},
+            1_800_000_000_250,
         ),
     ]
     state = EntityState(fields={})
@@ -98,8 +117,7 @@ def main() -> None:
     report = reproduce()
     schedules = report["convergence"]["converged"]
     print(
-        f"Updated {fixture_dir / 'merge.json'} and generated site results "
-        f"({schedules} schedules)."
+        f"Updated {fixture_dir / 'merge.json'} and generated site results ({schedules} schedules)."
     )
 
 

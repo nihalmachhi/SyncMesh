@@ -25,7 +25,7 @@ Notable changes to SyncMesh are recorded here.
 
 ### Decisions
 
-- Network UI sync and conflict review require the configured admin bearer token outside development. The dashboard UI will expose a credential entry flow when the authenticated controls are integrated in Phase 2.
+- The former dashboard's network controls used bearer auth outside development; the replacement static /site walkthrough never calls node APIs.
 - Docker Compose defaults to development mode for the local lab. Production deployments fail closed when admin or peer secrets are missing.
 - Compaction waits for a vector report from every configured peer and only drops the shared stable prefix. A materialized snapshot supports peers returning after compaction.
 - The optional text threshold is selected on the calibration subset of a ten-example generated synthetic set; held-out metrics are too small to estimate real catalog quality.

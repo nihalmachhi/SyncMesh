@@ -185,10 +185,10 @@ export const content = {
     },
     {
       title: "2. Run the lab",
-      body: "Start three independent nodes and the local dashboard with Docker Compose.",
+      body: "Start three independent nodes. The static browser site runs separately from Docker Compose.",
       powershell:
-        "docker compose up --build\n# Dashboard: http://localhost:5173\n# Node APIs: :8001, :8002, :8003",
-      bash: "docker compose up --build\n# Dashboard: http://localhost:5173\n# Node APIs: :8001, :8002, :8003",
+        "docker compose up --build\n# Browser site: http://localhost:5173 (run `cd site; npm ci; npm run dev` separately)\n# Node APIs: :8001, :8002, :8003",
+      bash: "docker compose up --build\n# Browser site: http://localhost:5173 (run `cd site; npm ci; npm run dev` separately)\n# Node APIs: :8001, :8002, :8003",
     },
     {
       title: "3. Replay a schedule",
