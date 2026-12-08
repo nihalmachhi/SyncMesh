@@ -1,6 +1,6 @@
 """Seeded replication schedule checks."""
 
-from syncmesh.simulation.cluster import run_schedule, run_simulation
+from syncmesh.features.simulation.cluster import run_schedule, run_simulation
 
 
 def test_cluster_replays_same_seed_identically():

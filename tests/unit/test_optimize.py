@@ -2,9 +2,9 @@
 
 from datetime import UTC, datetime
 
-from syncmesh.protocol.hlc import HLC
-from syncmesh.protocol.messages import Operation, OpType
-from syncmesh.protocol.optimize import encoded_size, select_operations
+from syncmesh.features.replication.protocol.hlc import HLC
+from syncmesh.features.replication.protocol.messages import Operation, OpType
+from syncmesh.features.replication.protocol.optimize import encoded_size, select_operations
 
 
 def event(origin: str, sequence: int, kind: OpType, base: dict[str, int]) -> Operation:

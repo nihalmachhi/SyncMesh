@@ -11,11 +11,11 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from syncmesh.domain.apply import EntityState, apply_operation  # noqa: E402
-from syncmesh.protocol.hlc import HLC  # noqa: E402
-from syncmesh.protocol.messages import Operation, OpType  # noqa: E402
-from syncmesh.simulation.prng import Mulberry32  # noqa: E402
-from syncmesh.simulation.run import reproduce  # noqa: E402
+from syncmesh.features.inventory.apply import EntityState, apply_operation  # noqa: E402
+from syncmesh.features.replication.protocol.hlc import HLC  # noqa: E402
+from syncmesh.features.replication.protocol.messages import Operation, OpType  # noqa: E402
+from syncmesh.features.simulation.prng import Mulberry32  # noqa: E402
+from syncmesh.features.simulation.run import reproduce  # noqa: E402
 
 
 def fixture_operation(
@@ -103,7 +103,7 @@ def build_fixture() -> dict[str, Any]:
             "mulberry32_first_8": random_values,
         },
         "tolerance": 0,
-        "source": "src/syncmesh/domain/apply.py",
+        "source": "src/syncmesh/features/inventory/apply.py",
     }
 
 

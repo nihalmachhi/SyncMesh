@@ -5,8 +5,8 @@ from datetime import UTC, datetime, timedelta
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from syncmesh.domain.apply import EntityState, apply_operation
-from syncmesh.protocol.messages import Operation, OpType
+from syncmesh.features.inventory.apply import EntityState, apply_operation
+from syncmesh.features.replication.protocol.messages import Operation, OpType
 
 
 @given(

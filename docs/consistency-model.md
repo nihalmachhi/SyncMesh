@@ -38,7 +38,7 @@ records matter.
 
 ## Evidence and limits
 
-`uv run python -m syncmesh.simulation.run --reproduce` generates 1,000 seeded
+`uv run python -m syncmesh.features.simulation.run --reproduce` generates 1,000 seeded
 operation schedules and a gossip/topology comparison. The current generated
 report records whether those schedules converge. Randomized testing can find
 counterexamples; it cannot establish a formal CRDT proof, test real networks,

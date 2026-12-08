@@ -2,9 +2,9 @@
 
 from datetime import UTC, datetime
 
-from syncmesh.protocol.digest import differing_ranges, range_digests
-from syncmesh.protocol.hlc import HLC
-from syncmesh.protocol.messages import Operation, OpType
+from syncmesh.features.replication.protocol.digest import differing_ranges, range_digests
+from syncmesh.features.replication.protocol.hlc import HLC
+from syncmesh.features.replication.protocol.messages import Operation, OpType
 
 
 def make_operation(sequence: int, value: str) -> Operation:

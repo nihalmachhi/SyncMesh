@@ -56,3 +56,9 @@ Small focused folders will only be created when they contain moved or new code. 
 - Every moved module has its source and callers listed above. Import and build gates will run after each migration phase.
 - `schema.sql`, migrations, and data files are not cleanup targets. Existing protocol and generated fixture formats are preserved.
 - If a move reveals an undocumented consumer or behavior difference, stop that specific move and retain the current path.
+
+## Backend phase result
+
+The backend now uses the feature-oriented paths shown above. REST item routes delegate to `application.services.inventory`; operation construction lives in `features.operation_log.factory`; deterministic conflict record construction lives in `features.conflict_resolution.rules`; and snapshot entity merging lives in `features.snapshots.merge`. SQLite still allocates the next local sequence and commits the operation, projection, conflict rows, and local sequence in the existing unit-of-work transaction. Snapshot persistence and compaction remain in the same repository boundary. The HTTP paths, SQLite schema, operation schema, and replication rules were preserved.
+
+Validation after the move and extraction: `uv run pytest -q` passed 50 tests at 87.33% coverage (one Starlette/httpx deprecation warning); `uv run ruff check --fix src tests` fixed import order/formatting, and subsequent Ruff checks passed; `uv run mypy src` passed for 64 files; the seeded report and site fixtures regenerated from the moved modules; `docker compose config -q` passed; `syncmesh.node.main.create_app()` constructed a 15-route FastAPI app; `git diff --check` passed. The report path calculation was updated and verified at the repository root after the module move.

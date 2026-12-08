@@ -1,6 +1,6 @@
 # Reproducible evaluation
 
-Run `make reproduce` (or `uv run python -m syncmesh.simulation.run --reproduce`)
+Run `make reproduce` (or `uv run python -m syncmesh.features.simulation.run --reproduce`)
 to regenerate `reports/reproduce.json` and, once the site exists,
 `site/src/data/results.generated.json`.
 

@@ -11,11 +11,12 @@ import pytest
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
-from syncmesh.core.settings import Settings
-from syncmesh.node.api import create_app
-from syncmesh.node.storage.db import Database
-from syncmesh.node.storage.repository import Repository
-from syncmesh.protocol.messages import ExchangeRequest, Operation, OpType
+from syncmesh.features.conflict_resolution.rules import conflict_record
+from syncmesh.features.replication.protocol.messages import ExchangeRequest, Operation, OpType
+from syncmesh.infrastructure.sqlite.db import Database
+from syncmesh.infrastructure.sqlite.repository import Repository
+from syncmesh.interfaces.rest_api.app import create_app
+from syncmesh.shared.settings import Settings
 
 BASE_TIME = datetime(2026, 1, 1, tzinfo=UTC)
 
@@ -428,3 +429,33 @@ def test_peer_exchange_requires_valid_timestamped_hmac(tmp_path, monkeypatch):
             },
         )
         assert response.status_code == 200
+
+
+def test_conflict_rule_builds_stable_winner_and_pair_identifier():
+    earlier = Operation(
+        operation_id="a:1",
+        origin_node_id="a",
+        origin_seq=1,
+        entity_id="item",
+        op_type=OpType.SET_FIELD,
+        payload={"fields": {"name": "Rice"}},
+        base_vector={},
+        hlc={"physical_ms": 10, "logical": 0},
+        wall_clock=BASE_TIME,
+    )
+    later = Operation(
+        operation_id="b:1",
+        origin_node_id="b",
+        origin_seq=1,
+        entity_id="item",
+        op_type=OpType.SET_FIELD,
+        payload={"fields": {"name": "Brown Rice"}},
+        base_vector={},
+        hlc={"physical_ms": 20, "logical": 0},
+        wall_clock=BASE_TIME,
+    )
+    first = conflict_record(earlier, later, "now")
+    reverse = conflict_record(later, earlier, "now")
+    assert first["conflict_id"] == reverse["conflict_id"]
+    assert first["resolution"]["winner"] == "b:1"
+    assert first["field"] == "name"

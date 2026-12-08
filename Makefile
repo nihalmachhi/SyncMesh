@@ -16,8 +16,8 @@ up:
 down:
 	docker compose down
 simulate:
-	uv run python -m syncmesh.simulation.run --seed $(or $(SEED),1) --schedules 1
+	uv run python -m syncmesh.features.simulation.run --seed $(or $(SEED),1) --schedules 1
 reproduce:
-	uv run python -m syncmesh.simulation.run --reproduce
+	uv run python -m syncmesh.features.simulation.run --reproduce
 site-fixtures:
 	uv run python site/scripts/export_fixtures.py

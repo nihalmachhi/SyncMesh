@@ -4,11 +4,16 @@ import hashlib
 
 import pytest
 
-from syncmesh.nlp.dedupe import evaluate_dedupe, find_duplicates, similarity, suggest_category
-from syncmesh.nlp.normalize import normalize_name
-from syncmesh.vision.barcode import decode_code, valid_ean13
-from syncmesh.vision.blobs import ChunkAssembler, store_blob
-from syncmesh.vision.phash import difference_hash, hamming_distance
+from syncmesh.features.catalog_assistance.image.barcode import decode_code, valid_ean13
+from syncmesh.features.catalog_assistance.image.blobs import ChunkAssembler, store_blob
+from syncmesh.features.catalog_assistance.image.phash import difference_hash, hamming_distance
+from syncmesh.features.catalog_assistance.text.dedupe import (
+    evaluate_dedupe,
+    find_duplicates,
+    similarity,
+    suggest_category,
+)
+from syncmesh.features.catalog_assistance.text.normalize import normalize_name
 
 
 def test_name_normalization_handles_unicode_punctuation_and_mass_units():

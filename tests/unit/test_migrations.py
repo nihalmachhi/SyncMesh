@@ -2,7 +2,7 @@
 
 import sqlite3
 
-from syncmesh.node.storage.migrations import migrate
+from syncmesh.infrastructure.sqlite.migrations import migrate
 
 
 def test_migration_adds_register_and_hlc_columns_to_legacy_schema(tmp_path):

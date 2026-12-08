@@ -3,11 +3,11 @@
 import httpx
 import pytest
 
-from syncmesh.core.settings import Settings
-from syncmesh.node.api import create_app
-from syncmesh.node.services.sync import Synchronizer
-from syncmesh.node.storage.db import Database
-from syncmesh.node.storage.repository import Repository
+from syncmesh.features.peer_network.sync import Synchronizer
+from syncmesh.infrastructure.sqlite.db import Database
+from syncmesh.infrastructure.sqlite.repository import Repository
+from syncmesh.interfaces.rest_api.app import create_app
+from syncmesh.shared.settings import Settings
 
 
 def build_repository(tmp_path, node_id: str) -> Repository:

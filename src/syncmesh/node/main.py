@@ -2,7 +2,7 @@
 
 from fastapi import FastAPI
 
-from syncmesh.node.api import create_app as build_app
+from syncmesh.interfaces.rest_api.app import create_app as build_app
 
 
 def create_app() -> FastAPI:

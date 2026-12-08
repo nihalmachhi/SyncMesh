@@ -175,6 +175,6 @@
     ],
     "seed": 42
   },
-  "source": "src/syncmesh/domain/apply.py",
+  "source": "src/syncmesh/features/inventory/apply.py",
   "tolerance": 0
 }

@@ -1,6 +1,6 @@
 """Hybrid logical clock invariants."""
 
-from syncmesh.protocol.hlc import HLC, HybridLogicalClock
+from syncmesh.features.replication.protocol.hlc import HLC, HybridLogicalClock
 
 
 def test_hlc_tick_is_monotonic_when_wall_clock_moves_backwards():

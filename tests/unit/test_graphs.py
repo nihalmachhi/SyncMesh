@@ -4,13 +4,13 @@ from datetime import UTC, datetime
 
 from fastapi.testclient import TestClient
 
-from syncmesh.core.settings import Settings
-from syncmesh.graphs.causal import build_causal_graph
-from syncmesh.graphs.gossip_sim import make_topology, run_gossip_suite
-from syncmesh.graphs.topology import topology_from_peers
-from syncmesh.node.api import create_app
-from syncmesh.protocol.hlc import HLC
-from syncmesh.protocol.messages import Operation, OpType
+from syncmesh.features.graph_analysis.causal import build_causal_graph
+from syncmesh.features.graph_analysis.gossip_sim import make_topology, run_gossip_suite
+from syncmesh.features.graph_analysis.topology import topology_from_peers
+from syncmesh.features.replication.protocol.hlc import HLC
+from syncmesh.features.replication.protocol.messages import Operation, OpType
+from syncmesh.interfaces.rest_api.app import create_app
+from syncmesh.shared.settings import Settings
 
 
 def operation(origin: str, sequence: int, base: dict[str, int]) -> Operation:

@@ -41,7 +41,7 @@
     "threshold": 0.623821,
     "true_positive": 3
   },
-  "generated_by": "uv run python -m syncmesh.simulation.run --reproduce",
+  "generated_by": "uv run python -m syncmesh.features.simulation.run --reproduce",
   "gossip": [
     {
       "approx_bytes_sent": 1152,

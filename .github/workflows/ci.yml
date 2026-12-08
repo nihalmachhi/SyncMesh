@@ -22,7 +22,7 @@ jobs:
           python-version: "3.12"
       - run: uv sync --frozen --all-extras
       - run: uv run pytest
-      - run: uv run python -m syncmesh.simulation.run --reproduce
+      - run: uv run python -m syncmesh.features.simulation.run --reproduce
       - run: git diff --exit-code -- reports/reproduce.json
       - run: uv run ruff check .
       - run: uv run mypy src
